@@ -30,6 +30,7 @@ def es_empleado(usuario):
 def ReservasView(request):
     return HttpResponse('pepe')
 
+@login_required
 def crearReservaView(request, inmueble_id):
     inmueble = get_object_or_404(Inmueble, id=inmueble_id)
     usuario_principal = request.user
