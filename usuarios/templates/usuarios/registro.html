@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}Registro{% endblock %}
+
+{% block content %}
+<div style="max-width: 500px; margin: auto;">
+    {% if user.is_authenticated %}
+        {% if user.rol == "admin" %}
+            <h1><strong>Registro de empleados o inquilinos</strong></h1>
+            <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+                <p>
+                    {{ field.label_tag }} {{ field }}
+                    {% if field.errors %}
+                        <span style="color: red;">{{ field.errors.as_text }}</span>
+                    {% endif %}
+                </p>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary">Registrarse</button>
+            </form>
+            {% elif user.rol == "empleado" %}
+                <h1><strong>Registro de inquilinos</strong></h1>
+                <form method="post">
+                {% csrf_token %}
+                {% for field in form %}
+                {% if field.name != 'rol' %}
+                    <p>
+                        {{ field.label_tag }} {{ field }}
+                        {% if field.errors %}
+                            <span style="color: red;">{{ field.errors.as_text }}</span>
+                        {% endif %}
+                    </p>
+                {% else %}
+                    {{ field }}
+                {% endif %}
+                {% endfor %}
+                <button type="submit" class="btn btn-primary">Registrar</button>
+            </form>
+        {% else %}
+            <h1><strong>No tienes permisos para registrar usuarios.</strong></h1>
+        {% endif %}
+    {% else %}
+        <h1><strong>Registro de inquilino</strong></h1>
+    
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+            {% if field.name != 'rol' %}
+                <p>
+                    {{ field.label_tag }} {{ field }}
+                    {% if field.errors %}
+                        <span style="color: red;">{{ field.errors.as_text }}</span>
+                    {% endif %}
+                </p>
+            {% else %}
+                {{ field }}
+            {% endif %}
+            {% endfor %}
+            <button type="submit" class="btn btn-primary">Registrarse</button>
+        </form>
+    {% endif %}
+    
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Inmuebles dados de baja</h2>
+
+  {% if page_obj.object_list %}
+    <ul style="list-style: none; padding: 0;">
+      {% for inmueble in page_obj.object_list %}
+        <li style="margin-bottom: 1.5em; border-bottom: 1px solid #ccc; padding-bottom: 1em;">
+          
+          <strong>{{ inmueble.titulo }}</strong><br>
+          <h10>Tipo: {{ inmueble.tipo }}</h10><br>
+          <h10>Ciudad: {{ inmueble.ciudad }}</h10><br>
+
+          <form action="{% url 'activar_inmueble' inmueble.id %}" method="post" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit">Reactivar</button>
+          </form>
+
+        </li>
+      {% endfor %}
+    </ul>
+
+    {# ----- Paginación ----- #}
+    <div class="pagination" style="margin-top: 1em;">
+      {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}">« Anterior</a>
+      {% endif %}
+      <span>Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+      {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}">Siguiente »</a>
+      {% endif %}
+    </div>
+  {% else %}
+    <p>No hay inmuebles dados de baja.</p>
+  {% endif %}
+
+{% endblock %}
